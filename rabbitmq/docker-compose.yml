@@ -1,0 +1,26 @@
+version: "3.8"
+name: common
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    networks:
+      - mesx-net
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: snp2021213
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - rabbitmq_logs:/var/log/rabbitmq
+
+networks:
+  mesx-net:
+    external: true
+
+volumes:
+  rabbitmq_data:
+  rabbitmq_logs:

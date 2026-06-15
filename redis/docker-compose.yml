@@ -1,0 +1,23 @@
+version: "3.8"
+name: common
+services:
+  redis_cache:
+    image: "redis:7.0-alpine"
+    container_name: local-redis_cache
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_cache_data:/data
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    restart: always
+    networks:
+      - mesx-net
+        # ipv4_address: 192.168.18.7
+
+volumes:
+  redis_cache_data:
+
+networks:
+  mesx-net:
+    external: true

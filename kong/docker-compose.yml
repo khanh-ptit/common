@@ -1,0 +1,86 @@
+name: common
+services:
+  kong-db:
+    image: postgres:9.6
+    container_name: kong-db
+    restart: always
+    environment:
+      POSTGRES_USER: kong
+      POSTGRES_DB: kong
+      POSTGRES_PASSWORD: kongpass
+    volumes:
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kong"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mesx-net
+
+  kong-migrations:
+    image: kong:latest
+    container_name: kong-migrations
+    command: kong migrations bootstrap
+    depends_on:
+      kong-db:
+        condition: service_healthy
+    env_file:
+      - .env.dev
+    networks:
+      - mesx-net
+    restart: on-failure
+
+  kong:
+    image: kong:latest
+    container_name: kong
+    restart: unless-stopped
+    depends_on:
+      kong-db:
+        condition: service_healthy
+      kong-migrations:
+        condition: service_completed_successfully
+    env_file:
+      - .env.dev
+    ports:
+      - 3000:8000
+      - 8001:8001
+      - 8443:8443
+      - 8444:8444
+    networks:
+      - mesx-net
+
+  konga-prepare:
+    image: pantsel/konga:latest
+    container_name: konga-prepare
+    command: "-c prepare -a postgres -u postgresql://kong:kongpass@kong-db:5432/konga_db"
+    depends_on:
+      kong-db:
+        condition: service_healthy
+    networks:
+      - mesx-net
+    restart: on-failure
+
+  konga:
+    image: pantsel/konga:latest
+    container_name: konga
+    restart: always
+    depends_on:
+      kong-db:
+        condition: service_healthy
+      konga-prepare:
+        condition: service_completed_successfully
+    environment:
+      DB_ADAPTER: postgres
+      DB_URI: postgresql://kong:kongpass@kong-db:5432/konga_db
+      NODE_ENV: production
+    ports:
+      - 1337:1337
+    networks:
+      - mesx-net
+
+networks:
+  mesx-net:
+    external: true

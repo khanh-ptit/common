@@ -1,0 +1,572 @@
+_format_version: "3.0"
+services:
+  - name: attribute-service
+    protocol: http
+    host: attribute-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: attribute-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/attributes
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: auth-service
+    protocol: http
+    host: auth-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: auth-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/auth
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: change-log-service
+    protocol: http
+    host: change-log-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: change-log-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/change-logs
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: cost-center-service
+    protocol: http
+    host: cost-center-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: cost-center-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/cost-centers
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: device-service
+    protocol: http
+    host: device-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: device-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/devices
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: file-service
+    protocol: http
+    host: file-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: file-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/files
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: invoice-service
+    protocol: http
+    host: invoice-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: invoice-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/invoices
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: item-packing-service
+    protocol: http
+    host: item-packing-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: item-packing-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/item-packings
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: item-service
+    protocol: http
+    host: item-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: item-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/items
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: item-stock-planning-service
+    protocol: http
+    host: item-stock-planning-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: item-stock-planning-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/item-stock-plannings
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: master-data-service
+    protocol: http
+    host: master-data-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: master-data-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/master-data
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: plan-service
+    protocol: http
+    host: plan-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: plan-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/plans
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: produce-service
+    protocol: http
+    host: produce-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: produce-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/produces
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: production-order-service
+    protocol: http
+    host: production-order-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: production-order-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/production-orders
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: purchased-order-service
+    protocol: http
+    host: purchased-order-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: purchased-order-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/purchased-orders
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: purchased-request-service
+    protocol: http
+    host: purchased-request-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: purchased-request-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/purchased-requests
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: qmsx-service
+    protocol: http
+    host: qmsx-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: qmsx-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/qms
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: quotation-service
+    protocol: http
+    host: quotation-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: quotation-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/quotations
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: report-service
+    protocol: http
+    host: report-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: report-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/reports
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: request-service
+    protocol: http
+    host: request-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: request-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/requests
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: sale-order-instruction-service
+    protocol: http
+    host: sale-order-instruction-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: sale-order-instruction-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/sale-order-instructions
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: sale-service
+    protocol: http
+    host: sale-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: sale-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/sales
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: ticket-service
+    protocol: http
+    host: ticket-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: ticket-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/tickets
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: user-service
+    protocol: http
+    host: user-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: user-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/users
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: vendor-service
+    protocol: http
+    host: vendor-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: vendor-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/vendors
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: warehouse-layout-service
+    protocol: http
+    host: warehouse-layout-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: warehouse-layout-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/warehouse-layouts
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: warehouse-service
+    protocol: http
+    host: warehouse-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: warehouse-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/warehouses
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: work-order-service
+    protocol: http
+    host: work-order-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: work-order-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/work-orders
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: worker-salary-service
+    protocol: http
+    host: worker-salary-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: worker-salary-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/worker-salary
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false
+  - name: code-generator-service
+    protocol: http
+    host: code-generator-service
+    port: 3001
+    path: /
+    retries: 5
+    connect_timeout: 60000
+    write_timeout: 60000
+    read_timeout: 60000
+    routes:
+      - name: code-generator-service
+        protocols:
+          - http
+          - https
+        paths:
+          - /api/v1/code-generators
+        regex_priority: 0
+        strip_path: false
+        preserve_host: false

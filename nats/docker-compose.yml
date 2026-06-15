@@ -1,0 +1,16 @@
+version: "3.8"
+name: common
+services:
+  nats:
+    image: nats:2.9.19-alpine
+    container_name: nats
+    restart: always
+    ports:
+      - 4222:4222
+    networks:
+      mesx-net:
+        ipv4_address: 192.168.18.94 # Gán IP nếu bạn muốn gán cố định, tùy chọn
+
+networks:
+  mesx-net:
+    external: true

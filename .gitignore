@@ -1,0 +1,21 @@
+# Secrets and environment variables
+.env
+.env.*
+*.key
+*.pem
+*.cert
+*.csr
+
+# Consul state and certificates
+*/data/
+consul/consul/data/
+consul/consul/certs/
+
+# IDE and Editor folders
+.vscode/
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db

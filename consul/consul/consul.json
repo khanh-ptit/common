@@ -1,0 +1,27 @@
+{
+  "datacenter": "dc1",
+  "acl": {
+    "default_policy": "deny",
+    "enabled": false
+  },
+  "ui_config": {
+    "enabled": true
+  },
+  "server": true,
+  "enable_script_checks": true,
+  "node_name": "consul-server-1",
+  "domain": "consul",
+  "bootstrap_expect": 1,
+  "client_addr": "0.0.0.0",
+  "primary_datacenter": "dc1",
+  "data_dir": "./data",
+  "bind_addr": "0.0.0.0",
+  "recursors": ["127.0.0.11"],
+  "dns_config": {
+    "allow_stale": true,
+    "max_stale": "8760h",
+    "service_ttl": {
+      "*": "10s"
+    }
+  }
+}

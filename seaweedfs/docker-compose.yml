@@ -1,0 +1,50 @@
+version: "3.8"
+name: common
+services:
+  seaweed-master:
+    image: chrislusf/seaweedfs:3.59
+    container_name: seaweed-master
+    command: "master -ip=seaweed-master -port=9333 -mdir=/data"
+    ports:
+      - "9333:9333"
+    volumes:
+      - seaweed-master-data:/data
+    networks:
+      - mesx-net
+
+  seaweed-volume:
+    image: chrislusf/seaweedfs:3.59
+    container_name: seaweed-volume
+    command: "volume -mserver=seaweed-master:9333 -ip=seaweed-volume -port=8080 -dir=/data"
+    depends_on:
+      - seaweed-master
+    ports:
+      - "8082:8080"
+    volumes:
+      - seaweed-volume-data:/data
+    networks:
+      - mesx-net
+
+  seaweed-filer:
+    image: chrislusf/seaweedfs:3.59
+    container_name: seaweed-filer
+    command: "filer -master=seaweed-master:9333 -ip=seaweed-filer -port=8888"
+    depends_on:
+      - seaweed-master
+      - seaweed-volume
+    ports:
+      - "8889:8888"
+    volumes:
+      - seaweed-filer-data:/data
+      - ./filerldb2:/filerldb2 # nếu bạn cần mount DB hoặc cấu hình riêng
+    networks:
+      - mesx-net
+
+volumes:
+  seaweed-master-data:
+  seaweed-volume-data:
+  seaweed-filer-data:
+
+networks:
+  mesx-net:
+    external: true
