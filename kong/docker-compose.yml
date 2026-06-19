@@ -11,9 +11,7 @@ services:
     volumes:
       - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
       - kong_db_data:/var/lib/postgresql/data
-    ports:
-      # Bỏ map port 5432 ra ngoài để tránh đụng độ shared_postgres
-      # - 5432:5432
+
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "kong"]
       interval: 5s
