@@ -12,7 +12,8 @@ services:
       - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
       - kong_db_data:/var/lib/postgresql/data
     ports:
-      - 5432:5432
+      # Bỏ map port 5432 ra ngoài để tránh đụng độ shared_postgres
+      # - 5432:5432
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "kong"]
       interval: 5s
@@ -46,7 +47,8 @@ services:
     env_file:
       - .env.dev
     ports:
-      - 3000:8000
+      # Đổi từ 3000 sang 8000 để nhường port 3000 cho user-service
+      - 8000:8000
       - 8001:8001
       - 8443:8443
       - 8444:8444

@@ -13,7 +13,7 @@ docker network rm mesx-net 2>/dev/null
 ./create-docker-network.sh
 
 # List of services to start
-SELECTED_SERVICES=("consul" "kong" "nats" "rabbitmq")
+SELECTED_SERVICES=("consul" "kong" "nats" "rabbitmq" "local_db")
 
 # Step 2: Start each selected service
 echo -e "${YELLOW}Step 2: Starting services: ${SELECTED_SERVICES[*]}${NC}"

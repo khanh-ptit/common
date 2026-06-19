@@ -1,0 +1,39 @@
+name: local_db
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: shared_mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 123456
+    ports:
+      - "27018:27017"
+    networks:
+      - mesx-net
+    volumes:
+      - mongo_data:/data/db
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: shared_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5433:5432"
+    networks:
+      - mesx-net
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+networks:
+  mesx-net:
+    external: true # Bảo Docker: Dùng cái mạng mesx-net tôi vừa create ở Bước 2
+
+volumes:
+  mongo_data:
+  postgres_data:
