@@ -1,0 +1,39 @@
+name: Deploy Infrastructure Base
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Base Infrastructure to AWS EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USERNAME }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            set -e
+
+            mkdir -p ~/projects/base
+            cd ~/projects/base
+
+            # Kéo code mới nhất từ nhánh main (Thay thế URL nếu repo của bạn tên khác)
+            if [ ! -d ".git" ]; then
+              git clone https://github.com/khanh-ptit/common.git .
+            else
+              git fetch --all
+              git reset --hard origin/main
+              git pull origin main
+            fi
+
+            # Cấp quyền thực thi cho các script bash
+            chmod +x create-docker-network.sh
+            chmod +x run_selected_services.sh
+
+            # Chạy tập lệnh dựng các service được chọn
+            ./run_selected_services.sh

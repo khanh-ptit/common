@@ -1,0 +1,6 @@
+name: common
+include:
+  - consul/docker-compose.yml
+  - kong/docker-compose.yml
+  - nats/docker-compose.yml
+  - rabbitmq/docker-compose.yml

@@ -10,6 +10,7 @@ services:
       POSTGRES_PASSWORD: kongpass
     volumes:
       - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+      - kong_db_data:/var/lib/postgresql/data
     ports:
       - 5432:5432
     healthcheck:
@@ -36,7 +37,7 @@ services:
   kong:
     image: kong:latest
     container_name: kong
-    restart: unless-stopped
+    restart: always
     depends_on:
       kong-db:
         condition: service_healthy
@@ -84,3 +85,6 @@ services:
 networks:
   mesx-net:
     external: true
+
+volumes:
+  kong_db_data:

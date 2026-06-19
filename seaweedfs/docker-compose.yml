@@ -4,6 +4,7 @@ services:
   seaweed-master:
     image: chrislusf/seaweedfs:3.59
     container_name: seaweed-master
+    restart: always
     command: "master -ip=seaweed-master -port=9333 -mdir=/data"
     ports:
       - "9333:9333"
@@ -15,6 +16,7 @@ services:
   seaweed-volume:
     image: chrislusf/seaweedfs:3.59
     container_name: seaweed-volume
+    restart: always
     command: "volume -mserver=seaweed-master:9333 -ip=seaweed-volume -port=8080 -dir=/data"
     depends_on:
       - seaweed-master
@@ -28,6 +30,7 @@ services:
   seaweed-filer:
     image: chrislusf/seaweedfs:3.59
     container_name: seaweed-filer
+    restart: always
     command: "filer -master=seaweed-master:9333 -ip=seaweed-filer -port=8888"
     depends_on:
       - seaweed-master
