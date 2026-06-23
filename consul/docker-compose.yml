@@ -1,4 +1,4 @@
-name: common
+name: consul
 services:
   consul:
     image: hashicorp/consul:1.12.0

@@ -1,6 +1,196 @@
-name: common
-include:
-  - consul/docker-compose.yml
-  - kong/docker-compose.yml
-  - nats/docker-compose.yml
-  - rabbitmq/docker-compose.yml
+name: base_infrastructure
+
+services:
+  # ─────────────────── CONSUL ─────────────────────
+  consul:
+    image: hashicorp/consul:1.12.0
+    container_name: consul
+    restart: always
+    volumes:
+      - ./consul/consul:/etc/consul.d
+    command: "agent --config-file /etc/consul.d/consul.json"
+    ports:
+      - "8500:8500"
+      - "8600:8600/tcp"
+      - "8600:8600/udp"
+    networks:
+      mesx-net:
+        ipv4_address: 192.168.18.250
+
+  # ─────────────────── KONG DB ─────────────────────
+  kong-db:
+    image: postgres:9.6
+    container_name: kong-db
+    restart: always
+    environment:
+      POSTGRES_USER: kong
+      POSTGRES_DB: kong
+      POSTGRES_PASSWORD: kongpass
+    volumes:
+      - ./kong/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+      - kong_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kong"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mesx-net
+
+  kong-migrations:
+    image: kong:latest
+    container_name: kong-migrations
+    command: kong migrations bootstrap
+    depends_on:
+      kong-db:
+        condition: service_healthy
+    env_file:
+      - ./kong/.env.dev
+    networks:
+      - mesx-net
+    restart: on-failure
+
+  kong:
+    image: kong:latest
+    container_name: kong
+    restart: always
+    depends_on:
+      kong-db:
+        condition: service_healthy
+      kong-migrations:
+        condition: service_completed_successfully
+    env_file:
+      - ./kong/.env.dev
+    ports:
+      - "3000:8000"
+      - "8001:8001"
+      - "8443:8443"
+      - "8444:8444"
+    networks:
+      - mesx-net
+
+  konga-prepare:
+    image: pantsel/konga:latest
+    container_name: konga-prepare
+    command: "-c prepare -a postgres -u postgresql://kong:kongpass@kong-db:5432/konga_db"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      kong-db:
+        condition: service_healthy
+    networks:
+      - mesx-net
+    restart: on-failure
+
+  konga:
+    image: pantsel/konga:latest
+    container_name: konga
+    restart: always
+    depends_on:
+      kong-db:
+        condition: service_healthy
+      konga-prepare:
+        condition: service_completed_successfully
+    environment:
+      DB_ADAPTER: postgres
+      DB_URI: postgresql://kong:kongpass@kong-db:5432/konga_db
+      NODE_ENV: production
+    ports:
+      - "1337:1337"
+    networks:
+      - mesx-net
+
+  # ─────────────────── NATS ─────────────────────
+  nats:
+    image: nats:2.9.19-alpine
+    container_name: nats
+    restart: always
+    ports:
+      - "4222:4222"
+    networks:
+      mesx-net:
+        ipv4_address: 192.168.18.94
+
+  # ─────────────────── RABBITMQ ─────────────────────
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: snp2021213
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - rabbitmq_logs:/var/log/rabbitmq
+    networks:
+      - mesx-net
+
+  # ─────────────────── REDIS ─────────────────────
+  redis_cache:
+    image: redis:7.0-alpine
+    container_name: local-redis_cache
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_cache_data:/data
+      - ./redis/redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    networks:
+      - mesx-net
+
+  # ─────────────────── POSTGRES (shared) ─────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: shared_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mesx-net
+
+  # ─────────────────── MONGODB ─────────────────────
+  mongodb:
+    image: mongo:latest
+    container_name: shared_mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 123456
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - mesx-net
+
+networks:
+  mesx-net:
+    name: mesx-net
+    ipam:
+      driver: default
+      config:
+        - subnet: 192.168.18.0/24
+
+volumes:
+  kong_db_data:
+    name: common_kong_db_data
+  rabbitmq_data:
+    name: common_rabbitmq_data
+  rabbitmq_logs:
+    name: common_rabbitmq_logs
+  redis_cache_data:
+    name: common_redis_cache_data
+  postgres_data:
+    name: local_db_postgres_data
+  mongo_data:
+    name: local_db_mongo_data

@@ -31,9 +31,6 @@ jobs:
               git pull origin main
             fi
 
-            # Cấp quyền thực thi cho các script bash
-            chmod +x create-docker-network.sh
-            chmod +x run_selected_services.sh
 
-            # Chạy tập lệnh dựng các service được chọn
-            ./run_selected_services.sh
+            # Dựng toàn bộ hạ tầng bằng 1 lệnh duy nhất siêu nhanh và không downtime
+            docker compose up -d

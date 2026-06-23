@@ -36,4 +36,7 @@ networks:
 
 volumes:
   mongo_data:
+    name: local_db_mongo_data
   postgres_data:
+
+    name: local_db_postgres_data

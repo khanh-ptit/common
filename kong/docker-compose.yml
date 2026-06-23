@@ -1,4 +1,4 @@
-name: common
+name: kong
 services:
   kong-db:
     image: postgres:9.6
@@ -57,6 +57,8 @@ services:
     image: pantsel/konga:latest
     container_name: konga-prepare
     command: "-c prepare -a postgres -u postgresql://kong:kongpass@kong-db:5432/konga_db"
+    environment:
+      NODE_ENV: production
     depends_on:
       kong-db:
         condition: service_healthy
@@ -88,3 +90,4 @@ networks:
 
 volumes:
   kong_db_data:
+    name: common_kong_db_data

@@ -1,5 +1,5 @@
 version: "3.8"
-name: common
+name: rabbitmq
 services:
   rabbitmq:
     image: rabbitmq:3-management
@@ -23,4 +23,7 @@ networks:
 
 volumes:
   rabbitmq_data:
+    name: common_rabbitmq_data
   rabbitmq_logs:
+
+    name: common_rabbitmq_logs

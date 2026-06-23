@@ -1,5 +1,5 @@
 version: "3.8"
-name: common
+name: seaweedfs
 services:
   seaweed-master:
     image: chrislusf/seaweedfs:3.59
