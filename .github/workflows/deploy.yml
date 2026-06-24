@@ -33,4 +33,4 @@ jobs:
 
 
             # Dựng toàn bộ hạ tầng bằng 1 lệnh duy nhất siêu nhanh và không downtime
-            docker compose up -d
+            docker compose up -d --remove-orphans

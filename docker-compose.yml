@@ -29,6 +29,12 @@ services:
     volumes:
       - ./kong/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
       - kong_db_data:/var/lib/postgresql/data
+    command:
+      [
+        "bash",
+        "-c",
+        "rm -f /var/lib/postgresql/data/postmaster.pid && docker-entrypoint.sh postgres",
+      ]
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "kong"]
       interval: 5s
@@ -69,19 +75,6 @@ services:
     networks:
       - mesx-net
 
-  konga-prepare:
-    image: pantsel/konga:latest
-    container_name: konga-prepare
-    command: "-c prepare -a postgres -u postgresql://kong:kongpass@kong-db:5432/konga_db"
-    environment:
-      NODE_ENV: production
-    depends_on:
-      kong-db:
-        condition: service_healthy
-    networks:
-      - mesx-net
-    restart: on-failure
-
   konga:
     image: pantsel/konga:latest
     container_name: konga
@@ -89,8 +82,6 @@ services:
     depends_on:
       kong-db:
         condition: service_healthy
-      konga-prepare:
-        condition: service_completed_successfully
     environment:
       DB_ADAPTER: postgres
       DB_URI: postgresql://kong:kongpass@kong-db:5432/konga_db
