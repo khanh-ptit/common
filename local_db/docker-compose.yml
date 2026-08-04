@@ -5,6 +5,13 @@ services:
     image: mongo:latest
     container_name: shared_mongo
     restart: always
+    command: >
+      bash -c "
+        echo 'pirellisecretkeyforreplicaset12345678901234567890' > /tmp/mongo-keyfile &&
+        chmod 400 /tmp/mongo-keyfile &&
+        chown 999:999 /tmp/mongo-keyfile &&
+        exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /tmp/mongo-keyfile
+      "
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: 123456
@@ -19,6 +26,7 @@ services:
     image: postgres:16-alpine
     container_name: shared_postgres
     restart: always
+    command: ["postgres", "-c", "wal_level=logical"]
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 123456
@@ -38,5 +46,4 @@ volumes:
   mongo_data:
     name: local_db_mongo_data
   postgres_data:
-
     name: local_db_postgres_data
